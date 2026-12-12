@@ -1,5 +1,5 @@
 # KiRo — Find the Right Ride
-
+All files are in kiro-ride-check/."
 A height-check station for the entrance of the Children's Grand Park amusement area (Seoul). A child stands on the footprint mark, a webcam estimates their height from body segments, and a small TFT screen shows which rides they can take (green), which need a staff check (yellow) and which they cannot take (red). A separate LED guide map lights the route to a ride when its button is pressed.
 
 ACDT 2026 Project 2 · Grand Project (STDT × ACDT) · Group A2-G7 · Track: Physical computing + AI
