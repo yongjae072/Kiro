@@ -1,0 +1,26 @@
+{
+  "camera_index": 0,
+  "rotate": "cw",
+  "model_path": "pose_landmarker_full.task",
+  "calib_path": "camera_params.npz",
+  "height_model_path": "height_model.joblib",
+  "trust_model_path": "trust_model.joblib",
+  "burst_frames": 15,
+  "marker_size_cm": 9.6,
+  "markers": {
+    "0": [-30.0, 40.0],
+    "1": [30.0, 40.0],
+    "2": [-30.0, 150.0],
+    "3": [30.0, 150.0]
+  },
+  "footprint_x_cm": 0.0,
+  "camera_height_cm": 70,
+  "camera_distance_cm": 280,
+  "body_offset_cm": 10.0,
+  "tft_port": "auto",
+  "use_sonar": false,
+  "sonar_udp_port": 5005,
+  "sonar_height_cm": 155.0,
+  "sonar_max_diff_cm": 5.0,
+  "auto_start": true
+}

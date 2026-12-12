@@ -1,0 +1,19 @@
+[
+  {"id": 0,  "name": "무당벌레",     "min": 90,  "max": 140},
+  {"id": 1,  "name": "개구리점프",   "min": 90,  "max": 140},
+  {"id": 2,  "name": "꼬마기차",     "min": 90,  "max": 140},
+  {"id": 3,  "name": "스윙거",       "min": 90},
+  {"id": 4,  "name": "회전컵",       "min": 90},
+  {"id": 5,  "name": "미니바이킹",   "min": 90},
+  {"id": 6,  "name": "회전목마",     "min": 100},
+  {"id": 7,  "name": "스윙베어",     "min": 100},
+  {"id": 8,  "name": "디노기차",     "min": 100},
+  {"id": 9,  "name": "슈퍼바이킹",   "min": 110, "with_guardian": 100},
+  {"id": 10, "name": "후룸라이드",   "min": 110, "with_guardian": 100},
+  {"id": 11, "name": "범퍼카",       "min": 120},
+  {"id": 12, "name": "매직스윙",     "min": 120, "with_guardian": 100},
+  {"id": 13, "name": "회전그네",     "min": 125, "with_guardian": 105},
+  {"id": 14, "name": "드롭타워",     "min": 130},
+  {"id": 15, "name": "슈퍼점프",     "min": 130},
+  {"id": 16, "name": "패밀리코스터", "min": 130, "with_guardian": 100}
+]

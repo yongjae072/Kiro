@@ -1,0 +1,93 @@
+4_train.py 학습 — 2026-12-07 11:20:05  세션 ['S1', 'S2']
+
+[데이터 개수] 세션 × 사람 = 세트 수 (프레임 수)
+                sets  frames
+session person              
+S1      E01       11     165
+        E02       11     165
+        E03       11     165
+        E04       22     330
+        E05       11     165
+        E06       11     165
+        E07       11     165
+        E08       11     165
+        E09       19     267
+        E10       11     165
+        P01       33     495
+        P02       22     330
+        P03       22     330
+        P04       22     330
+        P05       11     165
+S2      P02       11     165
+        P03       11     165
+        P04       11     165
+        P06       11     165
+
+[세트 종류별 개수]
+set_label
+A_STRAIGHT          80
+B_10CM              26
+C_KNEE_BENT         52
+D_LEAN              25
+E_HEAD_TILT         25
+F_TIPTOE            25
+G_OFF_CENTER        25
+H_STRAIGHT_AGAIN    25
+
+[정답 키 측정자 2명 일치도] 사람-세션 19건, |차이| 평균 0.16cm, 최대 0.40cm
+
+[LOPO 검증 MAE — 모델 A 후보] 교집합 세트 171개 기준
+  method  MAE_cm  median_AE_cm  max_AE_cm  HOLD_rate  cover_90pct
+baseline  18.104        16.360     43.030      0.396        0.035
+A_linear   5.535         4.218     24.916      0.396        0.696
+    A_gb   3.689         3.189     13.344      0.396        0.772
+  (cover_90pct = 실제 키가 h ± err 안에 든 비율, 목표 85~95%)
+
+  자세별 MAE (cm)
+                  baseline  A_linear  A_gb
+set_label                                 
+A_STRAIGHT           15.25      4.20  3.03
+B_10CM               27.92      4.91  3.71
+C_KNEE_BENT           9.46      5.04  3.74
+D_LEAN               11.38     11.08  4.73
+E_HEAD_TILT          10.09      6.41  6.14
+F_TIPTOE             26.08     12.76  6.24
+H_STRAIGHT_AGAIN     17.61      2.93  2.85
+
+→ 최선 후보 A_gb MAE 3.689 vs baseline 18.104 → 채택
+
+[모델 B 라벨] 오차 > 1.5cm 프레임 비율 74.1% (3132/4227)
+  B_logistic: LOPO AP 0.785, AUC 0.584 (기준 AP = 0.741)
+  B_rf: LOPO AP 0.792, AUC 0.594 (기준 AP = 0.741)
+
+[LOPO 검증 — 자세 규칙 vs 신뢰 모델 B] 교집합 세트 41개 기준
+method  MAE_cm  median_AE_cm  max_AE_cm  HOLD_rate  cover_90pct
+ rules   2.458         1.682      7.633      0.396        0.805
+  B_rf   2.557         2.166      7.883      0.820        0.805
+  (cover_90pct = 실제 키가 h ± err 안에 든 비율, 목표 85~95%)
+
+  자세별 MAE (cm)
+                  rules  B_rf
+set_label                    
+A_STRAIGHT         1.77  1.88
+B_10CM             2.47  2.40
+C_KNEE_BENT        5.82  6.24
+D_LEAN             2.72  2.43
+E_HEAD_TILT        4.59  3.94
+F_TIPTOE           2.21  2.13
+H_STRAIGHT_AGAIN   2.11  2.17
+→ B_rf: MAE 2.557 vs 규칙 2.458, HOLD 82.0% vs 39.6% → 기각 (자세 규칙 유지)
+⚠ 어떤 초록 기준에서도 위험한 초록이 남음 → 가장 엄격한 0.999 사용 (리포트에 기록)
+⚠ 어떤 빨강 기준에서도 잘못된 빨강이 남음 → 가장 엄격한 0.01 사용
+
+[확률 기준] 초록 ≥ 0.999 / 빨강 ≤ 0.01  (검증 데이터 S1·S2 LOPO로 선택)
+
+[판정 — 최종 파이프라인 LOPO] 가상 기준선 2264건 (세트 × offset [-3, -2, -1, -0.5, 0.5, 1, 2, 3])
+truth  PASS  FAIL
+call             
+G        31    10
+Y      1091  1049
+R        10    73
+  위험한 초록 10/1132 | 잘못된 빨강 10/1132 | 노랑 비율(|차이|≥2cm) 93.3% | 노랑 비율(전체) 94.5%
+
+저장: height_model_linear.joblib, height_model.joblib(gb), thresholds.json
